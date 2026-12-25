@@ -1,0 +1,21 @@
+Sounds of calsim
+
+Recordings from https://freesound.org, all CC0 1.0 (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+Cut and made equally loud for this simulator by scripts/cutSounds.mjs.
+
+drive.mp3      Electric Scooter Loop, pkri                       https://freesound.org/people/pkri/sounds/587511/
+flywheel.mp3   DeWalt Drill_1, NinjaSharkStudios                 https://freesound.org/people/NinjaSharkStudios/sounds/566206/
+intake.mp3     metal rollers conveyor belt, kyles                https://freesound.org/people/kyles/sounds/454082/
+pickup.mp3     fotballPlast, blindmanonacid                      https://freesound.org/people/blindmanonacid/sounds/117111/
+shot.mp3       air_nailer_single_shot_1, reg7783                 https://freesound.org/people/reg7783/sounds/131304/
+score.mp3      Basketball Net Swish Sound, Hann90                https://freesound.org/people/Hann90/sounds/518048/
+bump.mp3       Impact on metal, JoMungus                         https://freesound.org/people/JoMungus/sounds/726486/
+tip.mp3        swinging metal gate closed, FartMuffin            https://freesound.org/people/FartMuffin/sounds/571419/
+horn.mp3       Industrial Air Horn, mcpable                      https://freesound.org/people/mcpable/sounds/131930/
+buzzer.mp3     buzzer2, hypocore                                 https://freesound.org/people/hypocore/sounds/164089/
+bell.mp3       School bell, deleted_user_7020630                 https://freesound.org/people/deleted_user_7020630/sounds/378394/
+whistle.mp3    Referee whistle blow, gymnasium, SpliceSound      https://freesound.org/people/SpliceSound/sounds/218318/
+tick.mp3       alarmclockbeeps, tedthetrumpet                    https://freesound.org/people/tedthetrumpet/sounds/15813/
+crowd.mp3      Crowd Cheer, FoolBoyMedia                         https://freesound.org/people/FoolBoyMedia/sounds/397434/
+click.mp3      Mouse Click, HunteR4708                           https://freesound.org/people/HunteR4708/sounds/256455/
