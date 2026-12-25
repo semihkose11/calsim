@@ -5,6 +5,10 @@ The models were made smaller for this simulator: hidden parts and bolts were lef
 surfaces simplified. Only the looks of the robots are used. The teams and creators named
 here have not endorsed this simulator.
 
+The picture fields/biobuzz.webp shows the FTC StarterBot 2026-2027 designed by goBILDA:
+https://www.gobilda.com/ftc-starterbot-with-mecanum-wheels-resource-guide-2026-2027/
+Its model is not part of this page.
+
 -- BSD-3-Clause ------------------------------------------------------------------
 From AdvantageScopeAssets by FRC 6328 Mechanical Advantage (Littleton Robotics)
 https://github.com/Mechanical-Advantage/AdvantageScopeAssets
