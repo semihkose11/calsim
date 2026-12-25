@@ -1,0 +1,94 @@
+Robot models in this folder
+===========================
+
+The models were made smaller for this simulator: hidden parts and bolts were left out and
+surfaces simplified. Only the looks of the robots are used. The teams and creators named
+here have not endorsed this simulator.
+
+-- BSD-3-Clause ------------------------------------------------------------------
+From AdvantageScopeAssets by FRC 6328 Mechanical Advantage (Littleton Robotics)
+https://github.com/Mechanical-Advantage/AdvantageScopeAssets
+
+kitbot2026.glb   2026 KitBot
+darwin.glb       Darwin
+frogbot.glb      Frog Bot
+drivebase.glb    FTC Drive Base
+
+Copyright (c) 2021-2026 Littleton Robotics. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+- Redistributions of source code must retain the above copyright
+  notice, this list of conditions and the following disclaimer.
+- Redistributions in binary form must reproduce the above copyright
+  notice, this list of conditions and the following disclaimer in the
+  documentation and/or other materials provided with the distribution.
+- Neither the name of Littleton Robotics, FRC 6328 ("Mechanical Advantage"),
+  AdvantageScope, nor the names of other AdvantageScope contributors may be
+  used to endorse or promote products derived from this software without
+  specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY LITTLETON ROBOTICS AND OTHER ADVANTAGESCOPE
+CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT
+NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY NONINFRINGEMENT
+AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL
+LITTLETON ROBOTICS OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+-- MIT ---------------------------------------------------------------------------
+
+betabot.glb      BetaBot 2026, FRC 341 Miss Daisy
+                 https://github.com/Team341/FRC2026-Public
+                 Copyright (c) 2026 Team 341 Miss Daisy
+
+hephaestus.glb   Hephaestus, FRC 1540 Flaming Chickens
+                 https://github.com/flamingchickens1540/robot2026
+                 Copyright (c) 2026 FRC Team 1540 The Flaming Chickens
+
+orion.glb        Orion, FRC 1757 Westwood Robotics
+                 https://github.com/1757WestwoodRobotics/2026-Rebuilt
+                 Copyright (c) 2021 caloisio
+
+shaq.glb         Shaq, FRC 2601 Steel Hawks
+                 https://github.com/steelhawks/Rebuilt2026
+                 Copyright (c) 2026 Steel Hawks Robotics Inc.
+
+warriorborgs.glb WarriorBorgs 2026, FRC 3256 WarriorBorgs
+                 https://github.com/Team3256/FRC_Offseason_2026
+                 Copyright (c) 2026 WarriorBorgs 3256
+
+tricerabot.glb   Tricerabot, FRC 3824 RoHawktics
+                 https://github.com/HVA-FRC-3824/Offseason2026
+                 Copyright (c) 2025-2026 FRC 3824 HVA RoHawktics
+
+bailey.glb       Bailey, FRC 6989 Kaiser
+                 https://github.com/kaiser6989/Team-6989-Rebuilt-Technical-Binder
+                 Copyright (c) 2026 Baris Ege Zehir
+
+phoebe.glb       Phoebe, FRC 9644 NEIA Robotics
+                 https://github.com/neia-robotics/2026-Robot-Code
+                 Copyright (c) 2025 FRC Team 9644: NEIA Robotics
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

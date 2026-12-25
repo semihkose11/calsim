@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>calsim</title>
+    <link rel="icon" type="image/svg+xml" href="/calsim/logo.svg" />
+    <script type="module" crossorigin src="/calsim/assets/index-CKui_XOJ.js"></script>
+    <link rel="modulepreload" crossorigin href="/calsim/assets/settings-BhG5MYjB.js">
+    <link rel="modulepreload" crossorigin href="/calsim/assets/preload-helper-CZQ4MWJi.js">
+    <link rel="stylesheet" crossorigin href="/calsim/assets/index-CzMiOpm8.css">
+  </head>
+  <body class="in-menu">
+    <svg hidden>
+      <symbol id="mark" viewBox="0 0 32 16">
+        <path fill="#2f62d9" d="M0 0h32v16H0z" />
+        <path fill="#d8343a" d="M0 5h11v11H0z" />
+        <path fill="#f5c518" d="M0 12.3h7.6V16H0z" />
+      </symbol>
+    </svg>
+    <main id="fields" hidden>
+      <header>
+        <h1 class="lockup"><svg class="mark" viewBox="0 0 32 16" aria-hidden="true"><use href="#mark" /></svg>calsim</h1>
+        <p>Bir saha seç</p>
+        <small>Resmi bir FIRST ürünü değildir.</small>
+      </header>
+      <div id="cards">
+        <button type="button" data-field="biobuzz">
+          <img src="/calsim/fields/biobuzz.webp" alt="" />
+          <span class="slab">
+            <span class="league">FTC</span>
+            <strong class="game">BIOBUZZ</strong>
+            <span>Topları kovana at, kovanı devir.</span>
+          </span>
+        </button>
+        <button type="button" data-field="rebuilt">
+          <img src="/calsim/fields/rebuilt.webp" alt="" />
+          <span class="slab">
+            <span class="league">FRC</span>
+            <strong class="game">REBUILT</strong>
+            <span>HUB'a FUEL at, kuleye tırman.</span>
+          </span>
+        </button>
+        <button type="button" data-field="bioglow">
+          <img src="/calsim/fields/bioglow.webp" alt="" />
+          <span class="slab">
+            <span class="league">FLL</span>
+            <strong class="game">BIOGLOW</strong>
+            <span>Robotu bloklarla programla, 15 görevi yapsın.</span>
+          </span>
+        </button>
+      </div>
+    </main>
+    <div id="intro" hidden>
+      <canvas></canvas>
+      <strong id="intro-name">calsim</strong>
+      <p>Geçmek için bir tuşa bas</p>
+    </div>
+    <canvas id="view" class="drive-only"></canvas>
+    <dl id="hud" class="drive-only">
+      <div><dt>Hız</dt><dd id="hud-speed">0.00 m/s</dd></div>
+      <div><dt>Sürüş</dt><dd id="hud-mode"></dd></div>
+      <div><dt>Kamera</dt><dd id="hud-camera"></dd></div>
+      <div><dt>Parça</dt><dd id="hud-held"></dd></div>
+      <div><dt>Atış hızı</dt><dd id="hud-shooter">0.0 m/s</dd></div>
+      <div class="rebuilt-only"><dt>HUB'a giren</dt><dd id="hud-scored">0</dd></div>
+      <div><dt><span class="biobuzz-only">CELL</span><span class="rebuilt-only">HUB</span> uzaklığı</dt><dd id="hud-distance">-</dd></div>
+      <div class="rebuilt-only"><dt>OUTPOST'ta FUEL</dt><dd id="hud-outpost">0</dd></div>
+      <div class="rebuilt-only"><dt>Tırmanma</dt><dd id="hud-climb"></dd></div>
+      <div class="biobuzz-only"><dt>NECTAR hakkı / kalan</dt><dd id="hud-nectar"></dd></div>
+      <div id="hud-delay-row" hidden><dt>Gecikme</dt><dd id="hud-delay">-</dd></div>
+      <div><dt>Gamepad</dt><dd id="hud-gamepad">Yok</dd></div>
+      <div><dt>FPS</dt><dd id="hud-fps">-</dd></div>
+    </dl>
+    <div id="top" class="drive-only">
+      <div id="scoreboard">
+        <b id="score-red" class="red" aria-label="Kırmızı puan">-</b>
+        <div><span id="phase"></span><strong id="clock"></strong></div>
+        <b id="score-blue" class="blue" aria-label="Mavi puan">-</b>
+      </div>
+      <p id="hub-status" class="rebuilt-only" hidden></p>
+      <p id="aim" data-state="off">Nişan kapalı</p>
+      <p id="message" role="status" hidden></p>
+      <div id="online">
+        <p id="online-status" role="status" hidden></p>
+        <div id="online-room" hidden>
+          <span>Oda <strong id="online-room-code"></strong></span>
+          <ul id="online-seats"></ul>
+          <label>Boş yerler
+            <select id="online-bots">
+              <option value="">oyuncu beklesin</option>
+              <option value="easy">kolay bot</option>
+              <option value="normal">orta bot</option>
+              <option value="hard">zor bot</option>
+            </select>
+          </label>
+          <button id="online-switch" type="button">Taraf değiştir</button>
+        </div>
+        <button id="online-ready" type="button" hidden>Hazır</button>
+        <button id="online-leave" type="button" hidden>Ayrıl</button>
+      </div>
+      <section id="result" aria-labelledby="result-title" hidden>
+        <h2 id="result-title"></h2>
+        <table>
+          <thead><tr><th scope="col">Kırmızı</th><td></td><th scope="col">Mavi</th></tr></thead>
+          <tbody id="result-rows"></tbody>
+        </table>
+        <p id="result-ranking" class="rebuilt-only"></p>
+        <p id="result-solo">Yeni maç: Enter. Serbest sürüş: R. Menü: Esc.</p>
+        <p id="result-online" hidden>Yeni maç için herkes Hazır'a (Enter) bassın.</p>
+      </section>
+    </div>
+    <p id="keys" class="drive-only">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>hareket</span>
+      <span><kbd>Q</kbd><kbd>E</kbd>dönüş</span>
+      <span><kbd>Shift</kbd>topla</span>
+      <span><kbd>F</kbd>nişan</span>
+      <span><kbd>Boşluk</kbd>at</span>
+      <span><kbd>N</kbd><span class="biobuzz-only">NECTAR ver</span><span class="rebuilt-only">FUEL ver</span></span>
+      <span class="rebuilt-only"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>LEVEL</span>
+      <span class="rebuilt-only"><kbd>G</kbd>tırman (basılı tut)</span>
+      <span><kbd>Enter</kbd><span id="key-start">maçı başlat</span></span>
+      <span><kbd>T</kbd>sürüş modu</span>
+      <span><kbd>C</kbd>kamera</span>
+      <span id="key-reset"><kbd>R</kbd>sıfırla</span>
+    </p>
+    <button id="menu-button" type="button">Menü <kbd>Esc</kbd></button>
+    <div id="fll" class="fll-only">
+      <section id="fll-code" aria-label="Program">
+        <div class="fll-bar">
+          <select id="fll-programs" aria-label="Program seç"></select>
+          <input id="fll-name" type="text" maxlength="40" aria-label="Programın adı" autocomplete="off" spellcheck="false" />
+          <button id="fll-new" type="button">Yeni</button>
+          <button id="fll-delete" type="button">Sil</button>
+          <button id="fll-save" type="button">Dosyaya kaydet</button>
+          <button id="fll-load" type="button">Dosyadan aç</button>
+          <input id="fll-file" type="file" accept=".json" hidden />
+        </div>
+        <div id="fll-editor"></div>
+      </section>
+      <section id="fll-table" aria-label="Masa">
+        <canvas id="fll-view"></canvas>
+        <div id="fll-status">
+          <strong id="fll-clock"></strong>
+          <span>Puan <b id="fll-total">0</b></span>
+          <span>Token <b id="fll-tokens">6</b></span>
+          <button id="fll-camera" type="button"></button>
+        </div>
+        <p id="fll-message" role="status" hidden></p>
+        <dl id="fll-sensors"></dl>
+        <details id="fll-score">
+          <summary>Görevler</summary>
+          <table><tbody id="fll-missions"></tbody></table>
+        </details>
+        <div id="fll-controls">
+          <fieldset id="fll-setup">
+            <label>Launch area
+              <select id="fll-side"><option value="left">Sol</option><option value="right">Sağ</option></select>
+            </label>
+            <label>Kenardan <input id="fll-u" type="number" min="0" max="48" step="0.5" /> cm</label>
+            <label>Alttan <input id="fll-v" type="number" min="0" max="48" step="0.5" /> cm</label>
+            <label>Yön <input id="fll-heading" type="number" min="-180" max="360" step="5" /> °</label>
+            <label>Yük <select id="fll-cargo"></select></label>
+          </fieldset>
+          <fieldset id="fll-docks">
+            <label>Mine dock <select data-dock="mine"></select></label>
+            <label>City dock <select data-dock="city"></select></label>
+            <label>Farm dock <select data-dock="farm"></select></label>
+          </fieldset>
+          <div id="fll-buttons">
+            <button id="fll-run" class="run" type="button">Başlat</button>
+            <button id="fll-take" type="button">Robotu al</button>
+            <button id="fll-match" type="button">Maçı başlat</button>
+            <button id="fll-reset" type="button">Masayı sıfırla</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <main id="menu" hidden>
+      <section data-screen="main">
+        <h1 class="lockup"><svg class="mark" viewBox="0 0 32 16" aria-hidden="true"><use href="#mark" /></svg>calsim</h1>
+        <button id="seasons" type="button">
+          <span><span id="season-league"></span><strong id="season-game"></strong></span>
+          <small>Saha değiştir</small>
+        </button>
+        <button id="menu-continue" class="primary" type="button">Devam et</button>
+        <button id="fll-open" class="primary fll-only" type="button">Programla ve çalıştır</button>
+        <button type="button" data-go="fll-help" class="fll-only">Nasıl oynanır</button>
+        <button id="menu-play" class="primary drive-only" type="button" data-go="play">Oyna</button>
+        <button type="button" class="drive-only" data-go="customize">Özelleştir</button>
+        <button type="button" class="drive-only" data-go="controls">Kontroller</button>
+        <button id="menu-leave" type="button" hidden>Odadan ayrıl</button>
+      </section>
+      <section data-screen="play" hidden>
+        <h2>Oyna</h2>
+        <p id="online-note" role="status" hidden></p>
+        <fieldset id="play-options">
+          <h3>Tek başına</h3>
+          <button id="play-match" class="primary" type="button">Maç <small>süre ve puan var</small></button>
+          <button id="play-free" type="button">Serbest sürüş <small>süre yok</small></button>
+          <div data-needs-server hidden>
+            <h3>Online</h3>
+            <div class="choice" role="radiogroup" aria-label="Online maç türü">
+              <label><input type="radio" name="online-mode" value="1v1" checked /><span>1'e 1</span></label>
+              <label><input type="radio" name="online-mode" value="2v2" /><span>2'ye 2</span></label>
+              <label class="rebuilt-only"><input type="radio" name="online-mode" value="3v3" /><span>3'e 3</span></label>
+            </div>
+            <button id="online-quick" type="button">Rakip bul</button>
+            <button id="online-create" type="button">Özel oda kur <small>arkadaşla veya botlarla</small></button>
+            <form id="online-code-form">
+              <input id="online-code" type="text" maxlength="5" placeholder="Oda kodu" aria-label="Oda kodu" autocomplete="off" spellcheck="false" required />
+              <button type="submit">Katıl</button>
+            </form>
+          </div>
+        </fieldset>
+        <button class="back" type="button" data-go="main">Geri</button>
+      </section>
+      <section data-screen="customize" hidden>
+        <h2>Özelleştir</h2>
+        <h3>Robotun görünüşü</h3>
+        <div id="designs" role="radiogroup" aria-label="Robotun görünüşü"></div>
+        <p id="design-status" role="status" hidden></p>
+        <p id="design-note" hidden>Model: <a id="design-source" target="_blank" rel="noreferrer"></a>, <span id="design-license"></span>. Yalnızca görünüş değişir, robot aynı sürülür. Online'da yalnızca sende görünür.</p>
+        <p><a href="/calsim/robots/LICENSES.txt" target="_blank">Robot modellerinin kaynakları</a></p>
+        <h3>Robotun rengi</h3>
+        <div id="accents" role="radiogroup" aria-label="Robotun rengi"></div>
+        <div class="biobuzz-only">
+          <h3>CAD modeli</h3>
+          <input id="cad-file" type="file" hidden />
+          <button id="cad-pick" type="button">Dosya yükle <small>STEP, GLB, STL, OBJ, 3MF</small></button>
+          <p id="cad-status" role="status" hidden></p>
+          <div id="cad-tools" hidden>
+            <button id="cad-spin" type="button">Sola çevir</button>
+            <button id="cad-tilt" type="button">Öne yatır</button>
+            <button id="cad-remove" type="button">Kaldır</button>
+            <button id="cad-download" type="button">Küçük dosyayı indir <small>GLB</small></button>
+            <div id="cad-turret-row" hidden>
+              <label>Taretin yönü <output id="cad-turret-angle"></output><input id="cad-turret" type="range" min="0" max="355" step="5" /></label>
+              <p>Taret bulundu. Namluyu da oka getir. Oyunda dönmesi için aşağıdan Taretli atıcıyı seç.</p>
+            </div>
+            <p>Yerdeki ok robotun önünü gösterir, oyunda görünmez. Modeli çevirip önünü oka getir. Model yalnızca görünüşü değiştirir ve online'da yalnızca sende görünür.</p>
+          </div>
+          <h3>Atıcı</h3>
+          <select id="shooter-type" aria-label="Atıcı">
+            <option value="fixed">Sabit: nişanda robot döner</option>
+            <option value="turret">Taretli: nişanda yalnızca taret döner</option>
+          </select>
+        </div>
+        <p id="tuning-online" hidden><span class="biobuzz-only">Atıcı maç sırasında değişmez, seçimin maçtan sonra geçerli olur. </span>Online'da herkes aynı sürüşü ve Normal nişanı kullanır.</p>
+        <div id="robot-tuning">
+          <div>
+            <h3>Nişan yardımı</h3>
+            <select id="aim-mode" aria-label="Nişan yardımı">
+              <option value="easy">Kolay: sapma yok</option>
+              <option value="normal">Normal: küçük sapma</option>
+              <option value="expert">Uzman: kilit yok</option>
+            </select>
+          </div>
+          <h3>Sürüş</h3>
+          <div id="sliders"></div>
+          <p id="grip"></p>
+          <button id="defaults" type="button">Sürüşü varsayılana döndür</button>
+        </div>
+        <button class="back" type="button" data-go="main">Geri</button>
+      </section>
+      <section data-screen="fll-help" hidden>
+        <h2>Nasıl oynanır</h2>
+        <p>Robotu sen sürmezsin, yazdığın program sürer. Soldan bir blok sürükle, "başlayınca" bloğunun altına tak ve Başlat'a bas. Çalışan blok parlar.</p>
+        <h3>Robot</h3>
+        <p>Önünde bir kol var: 0° yere paralel, 90° dik. Ucundaki kıskaç parça tutar. Renk sensörü yere, mesafe sensörü öne bakar.</p>
+        <h3>Modeller</h3>
+        <p>Kırmızı toplar tutma yeridir. Oku ileri bakanı robotla it. Oku yukarı bakanı, kolu altına sokup kaldır. Oku aşağı bakanı kolla bastır. Fareyi masada gezdirince yerini cm olarak görürsün.</p>
+        <h3>Maç</h3>
+        <p>2 dakika 30 saniye sürer. Robot eve kendi dönerse token gitmez. Dışarıdayken "Robotu al"a basarsan bir token gider. Her görev maç sonundaki hâline göre puan alır.</p>
+        <p>Programların bu tarayıcıda saklanır.</p>
+        <button class="back" type="button" data-go="main">Geri</button>
+      </section>
+      <section data-screen="controls" hidden>
+        <h2>Kontroller</h2>
+        <table>
+          <thead><tr><th scope="col">İş</th><th scope="col">Klavye</th><th scope="col">Gamepad</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hareket</th><td>W A S D</td><td>Sol çubuk</td></tr>
+            <tr><th scope="row">Dönüş</th><td>Q / E</td><td>Sağ çubuk</td></tr>
+            <tr><th scope="row">Topla</th><td>Shift</td><td>Sol tetik</td></tr>
+            <tr><th scope="row">Nişan</th><td>F</td><td>LB</td></tr>
+            <tr><th scope="row">At</th><td>Boşluk</td><td>Sağ tetik</td></tr>
+            <tr class="biobuzz-only"><th scope="row">NECTAR ver</th><td>N</td><td>B</td></tr>
+            <tr class="rebuilt-only"><th scope="row">OUTPOST'tan FUEL ver</th><td>N (basılı tut)</td><td>B</td></tr>
+            <tr class="rebuilt-only"><th scope="row">Tırmanma LEVEL'ı</th><td>1 / 2 / 3</td><td>D-pad yukarı / aşağı</td></tr>
+            <tr class="rebuilt-only"><th scope="row">TOWER'a tırman</th><td>G (basılı tut)</td><td>X</td></tr>
+            <tr><th scope="row">Maçı başlat / hazır</th><td>Enter</td><td>Back</td></tr>
+            <tr><th scope="row">Sürüş modu</th><td>T</td><td>Y</td></tr>
+            <tr><th scope="row">Kamera</th><td>C</td><td>-</td></tr>
+            <tr><th scope="row">Sıfırla</th><td>R</td><td>Start</td></tr>
+            <tr><th scope="row">Menü</th><td>Esc</td><td>-</td></tr>
+          </tbody>
+        </table>
+        <p class="biobuzz-only">HIVE her devrildiğinde park yerine kendiliğinden bir NECTAR gelir. AUTO'da devrilenlerinki TELEOP başlayınca gelir. Son 60 saniyede kalanları NECTAR tuşuyla verirsin.</p>
+        <p class="rebuilt-only">HUB'ın kapalıyken giren FUEL puan vermez. AUTO'da daha çok FUEL atanın HUB'ı SHIFT 1'de kapalıdır, sonra her 25 saniyede sıra değişir. Tırmanmak için TOWER'ın önünde dur ve tuşu maç bitene kadar bırakma.</p>
+        <button class="back" type="button" data-go="main">Geri</button>
+      </section>
+    </main>
+  </body>
+</html>
