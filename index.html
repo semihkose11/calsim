@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>calsim</title>
     <link rel="icon" type="image/svg+xml" href="/calsim/logo.svg" />
-    <script type="module" crossorigin src="/calsim/assets/index-CrwISYy6.js"></script>
-    <link rel="modulepreload" crossorigin href="/calsim/assets/src-BodxnNgV.js">
-    <link rel="modulepreload" crossorigin href="/calsim/assets/settings-D9MpA5mx.js">
+    <script type="module" crossorigin src="/calsim/assets/index-BAxLcJ-z.js"></script>
+    <link rel="modulepreload" crossorigin href="/calsim/assets/src-Cbufga03.js">
+    <link rel="modulepreload" crossorigin href="/calsim/assets/settings-BWz4_f6v.js">
     <link rel="modulepreload" crossorigin href="/calsim/assets/preload-helper-CZQ4MWJi.js">
-    <link rel="stylesheet" crossorigin href="/calsim/assets/index-D72qXXMI.css">
+    <link rel="stylesheet" crossorigin href="/calsim/assets/index-qrcEXGcA.css">
   </head>
   <body class="in-menu">
     <svg hidden>
@@ -31,7 +31,7 @@
           <span class="slab">
             <span class="league">FTC</span>
             <strong class="game">BIOBUZZ</strong>
-            <span>Topları kovana at, kovanı devir.</span>
+            <span>Topları kovana at, kovanı devir. Tek başına veya online.</span>
           </span>
         </button>
         <button type="button" data-field="rebuilt">
@@ -39,7 +39,7 @@
           <span class="slab">
             <span class="league">FRC</span>
             <strong class="game">REBUILT</strong>
-            <span>HUB'a FUEL at, kuleye tırman.</span>
+            <span>HUB'a FUEL at, kuleye tırman. Tek başına veya online.</span>
           </span>
         </button>
         <button type="button" data-field="bioglow">
@@ -72,7 +72,7 @@
         <div id="online-room" hidden>
           <span>Oda <strong id="online-room-code"></strong></span>
           <ul id="online-seats"></ul>
-          <label>Boş yerler
+          <label><span id="online-bots-label">Boş yerler</span>
             <select id="online-bots">
               <option value="">oyuncu beklesin</option>
               <option value="easy">kolay bot</option>
@@ -159,7 +159,7 @@
           <button id="fll-open" class="fll-only" type="button">Programla ve çalıştır</button>
           <button type="button" data-go="fll-help" class="fll-only">Nasıl oynanır</button>
           <button id="menu-solo" class="drive-only" type="button" data-go="start">Tek oyuncu</button>
-          <button id="menu-online" class="drive-only" type="button" data-go="play" hidden>Çok oyuncu</button>
+          <button id="menu-online" class="drive-only" type="button" data-go="play">Çok oyuncu</button>
           <button type="button" class="drive-only" data-go="controls">Kontroller</button>
           <button id="seasons" type="button">Saha değiştir</button>
         </div>
@@ -190,13 +190,15 @@
             <label><input type="radio" name="online-mode" value="1v1" checked /><span>1'e 1</span></label>
             <label><input type="radio" name="online-mode" value="2v2" /><span>2'ye 2</span></label>
             <label class="rebuilt-only"><input type="radio" name="online-mode" value="3v3" /><span>3'e 3</span></label>
+            <label><input type="radio" name="online-mode" value="coop" /><span>Coop</span></label>
           </div>
-          <button id="online-quick" type="button">Rakip bul</button>
-          <button id="online-create" type="button">Özel oda kur <small>arkadaşla veya botlarla</small></button>
+          <button id="online-quick" type="button" hidden>Rakip bul</button>
+          <button id="online-create" type="button">Özel oda kur <small id="online-create-note">arkadaşla veya botlarla</small></button>
           <form id="online-code-form">
             <input id="online-code" type="text" maxlength="5" placeholder="Oda kodu" aria-label="Oda kodu" autocomplete="off" spellcheck="false" required />
             <button type="submit">Katıl</button>
           </form>
+          <p id="online-direct" hidden>Maç, odayı kuranın tarayıcısında çalışır. Oyuncular birbirine doğrudan bağlanır, bu yüzden IP adresleri birbirine görünür.</p>
         </fieldset>
         <button class="back" type="button" data-go="main">Geri</button>
       </section>
