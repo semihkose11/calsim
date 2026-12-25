@@ -15,8 +15,6 @@ https://github.com/Mechanical-Advantage/AdvantageScopeAssets
 
 kitbot2026.glb   2026 KitBot
 darwin.glb       Darwin
-frogbot.glb      Frog Bot
-drivebase.glb    FTC Drive Base
 
 Copyright (c) 2021-2026 Littleton Robotics. All rights reserved.
 
