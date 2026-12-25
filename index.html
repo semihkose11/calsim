@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>calsim</title>
     <link rel="icon" type="image/svg+xml" href="/calsim/logo.svg" />
-    <script type="module" crossorigin src="/calsim/assets/index-BAxLcJ-z.js"></script>
-    <link rel="modulepreload" crossorigin href="/calsim/assets/src-Cbufga03.js">
-    <link rel="modulepreload" crossorigin href="/calsim/assets/settings-BWz4_f6v.js">
+    <script type="module" crossorigin src="/calsim/assets/index-BLrtKl8x.js"></script>
+    <link rel="modulepreload" crossorigin href="/calsim/assets/settings-uVfkCx4q.js">
     <link rel="modulepreload" crossorigin href="/calsim/assets/preload-helper-CZQ4MWJi.js">
     <link rel="stylesheet" crossorigin href="/calsim/assets/index-qrcEXGcA.css">
   </head>
@@ -162,6 +161,7 @@
           <button id="menu-online" class="drive-only" type="button" data-go="play">Çok oyuncu</button>
           <button type="button" class="drive-only" data-go="controls">Kontroller</button>
           <button id="seasons" type="button">Saha değiştir</button>
+          <button id="sound" type="button"></button>
         </div>
       </section>
       <section data-screen="pause" hidden>
@@ -272,6 +272,8 @@
           <label><input type="radio" name="seat" value="1" /><span>2. yer</span></label>
           <label><input type="radio" name="seat" value="2" /><span>3. yer</span></label>
         </div>
+        <h3>Ses</h3>
+        <label id="volume-row">Ses düzeyi <input id="volume" type="range" min="0" max="100" step="5" /></label>
         <h3>Robotun rengi</h3>
         <div id="accents" role="radiogroup" aria-label="Robotun rengi"></div>
         <div class="biobuzz-only">

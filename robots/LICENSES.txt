@@ -9,6 +9,22 @@ The picture fields/biobuzz.webp shows the FTC StarterBot 2026-2027 designed by g
 https://www.gobilda.com/ftc-starterbot-with-mecanum-wheels-resource-guide-2026-2027/
 Its model is not part of this page.
 
+-- Made for calsim ---------------------------------------------------------------
+calbot.glb       Calbot, drawn for this simulator
+kavis.glb        Kavis, drawn for this simulator after the layout of 2910 Re•Blitz
+filiz.glb        Filiz, drawn for this simulator after the layout of 2910 Blitz
+panjur.glb       Panjur, drawn for this simulator after the layout of 7558 Vanguard
+makas.glb        Makas, drawn for this simulator after the layout of 1690 KEPLER
+girdap.glb       Girdap, drawn for this simulator after the layout of 4414 RIPCURRENT
+kule.glb         Kule, drawn for this simulator after the layout of 1114 Simbot Tim
+ikiz.glb         İkiz, drawn for this simulator after the layout of 971 Mixtape
+golge.glb        Gölge, drawn for this simulator after the layout of 1323 ETR 22
+sandik.glb       Sandık, drawn for this simulator after the layout of 7769 CHUNK
+fanus.glb        Fanus, drawn for this simulator after the layout of 4946 MOTO MOTO
+kristal.glb      Kristal, drawn for this simulator after the layout of 1678 Limestone
+kutup.glb        Kutup, drawn for this simulator after the layout of 254 Overload
+                 https://github.com/semihkose11/calsim
+
 -- BSD-3-Clause ------------------------------------------------------------------
 From AdvantageScopeAssets by FRC 6328 Mechanical Advantage (Littleton Robotics)
 https://github.com/Mechanical-Advantage/AdvantageScopeAssets
