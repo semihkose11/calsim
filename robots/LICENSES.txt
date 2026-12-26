@@ -15,7 +15,7 @@ kavis.glb         Re•Blitz, drawn for this simulator to look like the robot of
 filiz.glb         Blitz, drawn for this simulator to look like the robot of FRC 2910. Not the team's CAD
 vanguard.glb      Vanguard, drawn for this simulator to look like the robot of FRC 7558. Not the team's CAD
 kepler.glb        KEPLER, drawn for this simulator to look like the robot of FRC 1690. Not the team's CAD
-ripcurrent.glb    RIPCURRENT, drawn for this simulator to look like the robot of FRC 4414. Not the team's CAD
+ripcurrent.glb    HighTide, drawn for this simulator to look like the robot of FRC 4414. Not the team's CAD
 kule.glb          Simbot Tim, drawn for this simulator to look like the robot of FRC 1114. Not the team's CAD
 ikiz.glb          Mixtape, drawn for this simulator to look like the robot of FRC 971. Not the team's CAD
 etr.glb           ETR 22, drawn for this simulator to look like the robot of FRC 1323. Not the team's CAD
