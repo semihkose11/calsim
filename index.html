@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>calsim</title>
     <link rel="icon" type="image/svg+xml" href="/calsim/icon.svg" />
-    <script type="module" crossorigin src="/calsim/assets/index-B91aChtb.js"></script>
+    <script type="module" crossorigin src="/calsim/assets/index-CHTHzBF2.js"></script>
     <link rel="modulepreload" crossorigin href="/calsim/assets/settings-bpq4Tni6.js">
     <link rel="modulepreload" crossorigin href="/calsim/assets/preload-helper-CZQ4MWJi.js">
-    <link rel="stylesheet" crossorigin href="/calsim/assets/index-DVIOrZch.css">
+    <link rel="stylesheet" crossorigin href="/calsim/assets/index-ChIq19xA.css">
   </head>
   <body class="in-menu">
     <main id="fields" hidden>
@@ -84,6 +84,7 @@
           <tbody id="result-rows"></tbody>
         </table>
         <p id="result-ranking" class="rebuilt-only"></p>
+        <p id="result-account" role="status" hidden></p>
         <p id="result-solo">Yeni maç: Enter. Serbest sürüş: R. Menü: Esc.</p>
         <p id="result-online" hidden>Yeni maç için herkes Hazır'a (Enter) bassın.</p>
       </section>
@@ -151,6 +152,8 @@
           <button type="button" data-go="fll-help" class="fll-only">Nasıl oynanır</button>
           <button id="menu-solo" class="drive-only" type="button" data-go="start">Tek oyuncu</button>
           <button id="menu-online" class="drive-only" type="button" data-go="play">Çok oyuncu</button>
+          <button id="menu-ranking" type="button" data-go="ranking" hidden>Sıralama</button>
+          <button id="menu-account" type="button" data-go="account" hidden>Hesap <small id="menu-account-name"></small></button>
           <button type="button" class="drive-only" data-go="controls">Kontroller</button>
           <button id="seasons" type="button">Saha değiştir</button>
           <button id="sound" type="button"></button>
@@ -302,6 +305,51 @@
           </div>
         </div>
         <button class="back" type="button" data-go="back">Geri</button>
+      </section>
+      <section data-screen="ranking" hidden>
+        <h2>Sıralama <small id="ranking-season"></small></h2>
+        <div class="choice" role="radiogroup" aria-label="Sıralama türü">
+          <label><input type="radio" name="ranking" value="solo" checked /><span>Tek oyuncu</span></label>
+          <label><input type="radio" name="ranking" value="online" /><span>Online</span></label>
+        </div>
+        <div id="ranking-own">
+          <p id="ranking-status" role="status" hidden></p>
+          <button id="ranking-join" type="button" data-go="account" hidden></button>
+        </div>
+        <div id="ranking-board">
+          <ol id="ranking-podium"></ol>
+          <div id="ranking-others" tabindex="0" role="region" aria-label="Diğer oyuncular" hidden>
+            <table id="ranking-table"><thead></thead><tbody></tbody></table>
+          </div>
+        </div>
+        <p id="ranking-solo-note">Her oyuncunun bu sezonda tek başına bitirdiği en iyi maç. Kolay nişanla oynananlar sayılmaz.</p>
+        <p id="ranking-online-note" hidden>Galibiyet, beraberlik ve mağlubiyet. İki tarafta da giriş yapmış bir oyuncu olan maçlar sayılır.</p>
+        <button class="back" type="button" data-go="main">Geri</button>
+      </section>
+      <section data-screen="account" hidden>
+        <h2>Hesap</h2>
+        <p id="account-status" role="status" hidden></p>
+        <div id="account-guest" class="stack">
+          <p>Puanların sıralamaya girsin diye giriş yap. Giriş yapmadan da oynayabilirsin.</p>
+          <button id="account-in" class="primary" type="button">Google ile giriş yap</button>
+          <p>Google'dan gelen adın, e-postan ve profil resmin hesap sunucusunda (Supabase) saklanır. Diğer oyuncular yalnızca seçtiğin takma adı, takım numaranı ve puanlarını görür.</p>
+        </div>
+        <form id="account-form" class="stack" hidden>
+          <label>Takma ad <input id="account-nickname" type="text" minlength="3" maxlength="20" autocomplete="off" spellcheck="false" required /></label>
+          <label>Takım numarası <small>istersen</small> <input id="account-team" type="number" min="1" max="99999" /></label>
+          <p>İkisini de herkes görür. Gerçek adını yazma.</p>
+          <button class="primary" type="submit">Kaydet</button>
+        </form>
+        <div id="account-own" class="stack" hidden>
+          <button id="account-out" type="button">Çıkış yap</button>
+          <button id="account-delete" type="button">Hesabımı sil</button>
+          <div id="account-sure" class="stack" hidden>
+            <p>Hesabın, takma adın ve bütün puanların kalıcı olarak silinir. Geri alınamaz.</p>
+            <button id="account-delete-sure" type="button">Kalıcı olarak sil</button>
+            <button id="account-keep" type="button">Vazgeç</button>
+          </div>
+        </div>
+        <button class="back" type="button" data-go="main">Geri</button>
       </section>
       <section data-screen="fll-help" hidden>
         <h2>Nasıl oynanır</h2>
