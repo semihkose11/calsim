@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>calsim</title>
     <link rel="icon" type="image/svg+xml" href="/calsim/icon.svg" />
-    <script type="module" crossorigin src="/calsim/assets/index-DNYLOF-B.js"></script>
-    <link rel="modulepreload" crossorigin href="/calsim/assets/settings-bpq4Tni6.js">
+    <script type="module" crossorigin src="/calsim/assets/index-CzHLlKln.js"></script>
+    <link rel="modulepreload" crossorigin href="/calsim/assets/settings-DH74AhYk.js">
     <link rel="modulepreload" crossorigin href="/calsim/assets/preload-helper-CZQ4MWJi.js">
-    <link rel="stylesheet" crossorigin href="/calsim/assets/index-pTffvPaY.css">
+    <link rel="stylesheet" crossorigin href="/calsim/assets/index-D2xGTKcK.css">
   </head>
   <body class="in-menu">
     <main id="fields" hidden>
@@ -55,6 +55,18 @@
         <div><span id="phase"></span><strong id="clock"></strong></div>
         <b id="score-blue" class="blue" aria-label="Mavi puan">-</b>
       </div>
+      <div id="drill" hidden>
+        <div><span>Adım</span><b id="drill-step"></b></div>
+        <div><span id="drill-name"></span><strong id="drill-time"></strong></div>
+        <div><span>Ceza</span><b id="drill-penalty"></b></div>
+      </div>
+      <p id="drill-task" hidden></p>
+      <section id="drill-result" aria-labelledby="drill-total" hidden>
+        <h2 id="drill-total"></h2>
+        <p id="drill-verdict" role="status"></p>
+        <p id="drill-cones"></p>
+        <p>Tekrar: R. Menü: Esc.</p>
+      </section>
       <p id="hub-status" class="rebuilt-only" hidden></p>
       <p id="aim" class="biobuzz-only" data-state="off">Nişan kapalı</p>
       <p id="message" role="status" hidden></p>
@@ -151,6 +163,7 @@
           <button id="fll-open" class="fll-only" type="button">Programla ve çalıştır</button>
           <button type="button" data-go="fll-help" class="fll-only">Nasıl oynanır</button>
           <button id="menu-solo" class="drive-only" type="button" data-go="start">Tek oyuncu</button>
+          <button id="menu-training" class="drive-only" type="button" data-go="training">Antrenman</button>
           <button id="menu-online" class="drive-only" type="button" data-go="play">Çok oyuncu</button>
           <button id="menu-ranking" type="button" data-go="ranking" hidden>Sıralama</button>
           <button id="menu-account" type="button" data-go="account" hidden>Hesap <small id="menu-account-name"></small></button>
@@ -197,6 +210,16 @@
         </fieldset>
         <button class="back" type="button" data-go="main">Geri</button>
       </section>
+      <section data-screen="training" hidden>
+        <h2>Antrenman</h2>
+        <p id="drill-rules"></p>
+        <fieldset id="drills"></fieldset>
+        <div class="bar">
+          <button type="button" data-go="main">Geri</button>
+          <button type="button" data-go="customize">Özelleştir</button>
+          <button type="button" data-go="robots">Robot: <span data-robot="name"></span></button>
+        </div>
+      </section>
       <section data-screen="robots" hidden>
         <h2>Robot seç</h2>
         <p id="design-status" role="status" hidden></p>
@@ -215,7 +238,7 @@
         </div>
         <div class="bar">
           <button type="button" data-go="back">Geri</button>
-          <button type="button" class="primary" data-go="start" data-robot="drive"></button>
+          <button type="button" class="primary" data-go="back" data-robot="drive"></button>
         </div>
       </section>
       <section data-screen="start" hidden>
