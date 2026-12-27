@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>calsim</title>
     <link rel="icon" type="image/svg+xml" href="/calsim/icon.svg" />
-    <script type="module" crossorigin src="/calsim/assets/index-CzHLlKln.js"></script>
+    <script type="module" crossorigin src="/calsim/assets/index-Cqb34Lm3.js"></script>
     <link rel="modulepreload" crossorigin href="/calsim/assets/settings-DH74AhYk.js">
     <link rel="modulepreload" crossorigin href="/calsim/assets/preload-helper-CZQ4MWJi.js">
-    <link rel="stylesheet" crossorigin href="/calsim/assets/index-D2xGTKcK.css">
+    <link rel="stylesheet" crossorigin href="/calsim/assets/index-BwBGRODw.css">
   </head>
   <body class="in-menu">
     <main id="fields" hidden>
@@ -16,6 +16,7 @@
         <h1 class="lockup"><img src="/calsim/logo.svg" alt="calsim" /></h1>
         <p>Bir saha seç</p>
         <small>Resmi bir FIRST ürünü değildir.</small>
+        <button type="button" data-download>Windows için indir</button>
       </header>
       <div id="cards">
         <button type="button" data-field="biobuzz">
@@ -44,6 +45,26 @@
         </button>
       </div>
     </main>
+    <dialog id="download" aria-labelledby="download-title">
+      <div>
+        <header>
+          <img src="/calsim/icon.svg" alt="" width="88" height="88" />
+          <div>
+            <h2 id="download-title">Windows için calsim</h2>
+            <p>Kendi penceresinde açılır. Tek oyuncu ve antrenman internetsiz de çalışır.</p>
+          </div>
+        </header>
+        <a class="get" href="https://github.com/semihkose11/calsim/releases/latest/download/calsim-windows.zip">İndir <small>zip, yaklaşık 160 MB</small></a>
+        <p id="download-elsewhere">Bu program yalnızca Windows 10 ve 11'de çalışır. Dosyayı bir Windows bilgisayarda indir.</p>
+        <ol>
+          <li>İnen dosyaya sağ tıkla ve <b>Tümünü ayıkla</b>'yı seç.</li>
+          <li>Açılan <b>calsim</b> klasöründe <b>calsim.exe</b>'ye çift tıkla.</li>
+        </ol>
+        <p>Program imzalı olmadığı için Windows ilk açılışta uyarabilir. Dosyayı buradan indirdiysen <b>Ek bilgi</b>, sonra <b>Yine de çalıştır</b> ile açabilirsin.</p>
+        <p>Rekorların ve ayarların tarayıcıdan programa taşınmaz.</p>
+        <button type="button" data-close>Kapat</button>
+      </div>
+    </dialog>
     <div id="intro" hidden>
       <canvas></canvas>
       <p>Geçmek için bir tuşa bas</p>
@@ -169,6 +190,7 @@
           <button id="menu-account" type="button" data-go="account" hidden>Hesap <small id="menu-account-name"></small></button>
           <button type="button" class="drive-only" data-go="controls">Kontroller</button>
           <button id="seasons" type="button">Saha değiştir</button>
+          <button type="button" data-download>Masaüstü sürümü</button>
           <button id="sound" type="button"></button>
         </div>
       </section>
